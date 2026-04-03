@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRS STREETWEAR | O estilo que fala mais alto</title>
+  <meta name="description" content="Streetwear moderno e exclusivo feito para os ousados. Garanta os últimos drops — Camisetas, Moletons, Bonés. DRS STREETWEAR.">
+  <meta name="keywords" content="streetwear, DRS, moda, moletons, camisetas, bonés, urbano, hype">
+  <meta property="og:title" content="DRS STREETWEAR">
+  <meta property="og:description" content="O estilo que fala mais alto. Garanta os últimos drops.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo" data-route="home">DRS</a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#" data-route="home" class="nav-link">Início</a></li>
+          <li><a href="#" data-route="shop" class="nav-link">Loja</a></li>
+          <li><a href="#" data-route="about" class="nav-link">Sobre</a></li>
+          <li><a href="#" data-route="contact" class="nav-link">Contato</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="cart-btn" id="cart-btn" aria-label="Ver carrinho">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 01-8 0"></path>
+            </svg>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Alternar menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#" data-route="home" class="mobile-link">Início</a>
+        <a href="#" data-route="shop" class="mobile-link">Loja</a>
+        <a href="#" data-route="about" class="mobile-link">Sobre</a>
+        <a href="#" data-route="contact" class="mobile-link">Contato</a>
+      </div>
+    </nav>
+
+    <!-- ===== CART DRAWER ===== -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+      <div class="cart-header">
+        <h2>Seu Carrinho</h2>
+        <button class="cart-close" id="cart-close" aria-label="Fechar carrinho">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Seu carrinho está vazio</p>
+          <button class="btn-primary" data-route="shop">Ir para a Loja</button>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="btn-primary full-width" onclick="navigate('checkout'); closeCart();">FINALIZAR COMPRA</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN VIEW ===== -->
+    <main id="view-container"></main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">DRS</div>
+          <p>O estilo que fala mais alto.<br>Construído para quem move a cultura.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.66a8.23 8.23 0 004.82 1.55V6.77a4.85 4.85 0 01-1.05-.08z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter/X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Loja</h4>
+          <ul>
+            <li><a href="#" data-route="shop">Lançamentos</a></li>
+            <li><a href="#" data-route="shop">Camisetas</a></li>
+            <li><a href="#" data-route="shop">Moletons</a></li>
+            <li><a href="#" data-route="shop">Bonés</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informações</h4>
+          <ul>
+            <li><a href="#" data-route="about">Nossa História</a></li>
+            <li><a href="#" data-route="contact">Fale Conosco</a></li>
+            <li><a href="#">Guia de Tamanhos</a></li>
+            <li><a href="#">Devoluções</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Vip da Lista</h4>
+          <p style="font-size:0.85rem;margin-bottom:1rem;opacity:0.7">Acesso antecipado a todos os drops.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="seu@email.com" id="newsletter-email">
+            <button class="btn-primary" id="newsletter-btn">Entrar</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 DRS STREETWEAR. Todos os direitos reservados.</p>
+        <p>Feito para a cultura.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+
+</html>
